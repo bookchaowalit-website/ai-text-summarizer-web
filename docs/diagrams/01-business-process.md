@@ -26,8 +26,8 @@ Sources: `app/page.tsx`, `lib/summarizer.ts`, `app/api/mcp/route.ts`, `PRODUCT.m
 ข้อเท็จจริงจากโค้ด/เอกสาร:
 
 - ไม่มีการเก็บข้อมูล บัญชี หรือ analytics; ภาษาไทยไม่ถูกตัดคำ (แบ่งประโยคที่ช่องว่างหลัง . ! ? เท่านั้น เช่น `หนึ่ง!สอง` ยังเป็นประโยคเดียว)
-- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว แต่ใช้ได้เมื่อ deploy ครั้งถัดไป [ต้องยืนยัน]
-- CI (`ci.yml`) ไม่มีขั้น deploy; deploy แยกต่างหาก (ดู G1)
+- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว [ต้องยืนยัน]
+- CI (`ci.yml`) ไม่มีขั้น deploy; deploy แยกต่างหาก: Vercel project `bookchaowalit-text-summarizer-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy ผ่าน Vercel Git (ตรวจผ่าน Vercel API 2026-11-28, ดู G1); production ตอนนี้ = `main` HEAD fe03187
 - Clear ล้างข้อความทันทีโดยไม่มี Undo (`PRODUCT.md` §Known limits)
 
 ## To-Be
@@ -38,10 +38,10 @@ Sources: `app/page.tsx`, `lib/summarizer.ts`, `app/api/mcp/route.ts`, `PRODUCT.m
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | todo | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) |
+| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-text-summarizer-frontend` Git link → `bookchaowalit-website/ai-text-summarizer-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการ → owner กำหนด (หรือยืนยันว่าแอปนี้คงขอบเขตปัจจุบัน) | decide | owner | ไม่มีใน `PRODUCT.md` / `docs/` |
 | G3 | Clear ล้างข้อความทันทีไม่มี Undo → ทำ Clear แบบย้อนได้ตาม `APP-SHELL.md` (เลื่อนไว้ ตาม `PRODUCT.md` §Known limits) | todo | claude | `PRODUCT.md` §Known limits; `APP-SHELL.md` |
 
 ## Open questions
 
-- production ตามหลัง `main` (ไม่มี Sentry, MCP route แบบ template, ตัวนับคำเดิม) ตาม `PRODUCT.md` [ต้องยืนยัน]
+- ไม่มีคำถามค้างเรื่อง production ตามหลัง `main`: production = `main` HEAD fe03187 (ตรวจ 2026-11-28)
