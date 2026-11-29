@@ -4,7 +4,7 @@ A browser-only extractive summarizer: it keeps the first N sentences (1-10) of t
 sentences, and lists the eight most repeated words of four or more letters. No model or API is called; nothing is
 saved.
 
-Live: https://text-summarizer.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://text-summarizer.bookchaowalit.com (Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
